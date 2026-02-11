@@ -1,0 +1,115 @@
+# n8n Docker Compose Configuration
+# This file is used by the orchestrator to deploy n8n
+# Environment variables are substituted at deployment time
+
+services:
+  n8n:
+    image: n8nio/n8n:${N8N_VERSION:-latest}
+    container_name: n8n
+    restart: unless-stopped
+    ports:
+      - "${N8N_PORT:-5678}:5678"
+    environment:
+      # Basic Authentication
+      - N8N_BASIC_AUTH_ACTIVE=${N8N_BASIC_AUTH_ACTIVE:-true}
+      - N8N_BASIC_AUTH_USER=${N8N_BASIC_AUTH_USER:-admin}
+      - N8N_BASIC_AUTH_PASSWORD=${N8N_BASIC_AUTH_PASSWORD}
+
+      # Encryption (REQUIRED for credential storage)
+      - N8N_ENCRYPTION_KEY=${N8N_ENCRYPTION_KEY}
+
+      # Timezone
+      - GENERIC_TIMEZONE=${N8N_TIMEZONE:-UTC}
+      - TZ=${N8N_TIMEZONE:-UTC}
+
+      # Webhook URL (for external triggers)
+      - WEBHOOK_URL=${N8N_WEBHOOK_URL:-https://wa.iahub.ai}
+      - N8N_HOST=${N8N_HOST:-0.0.0.0}
+      - N8N_PORT=5678
+      - N8N_PROTOCOL=http
+
+      # Trust proxy (behind Caddy reverse proxy)
+      - N8N_TRUST_PROXY=true
+
+      # Database (SQLite - default)
+      - DB_TYPE=sqlite
+      - DB_SQLITE_VACUUM_ON_STARTUP=true
+
+      # Executions
+      - EXECUTIONS_DATA_PRUNE=true
+      - EXECUTIONS_DATA_MAX_AGE=168
+
+      # Logging
+      - N8N_LOG_LEVEL=${N8N_LOG_LEVEL:-info}
+      - N8N_LOG_OUTPUT=console
+
+      # API (for workflow management)
+      - N8N_PUBLIC_API_DISABLED=false
+
+      # Email settings (optional)
+      - N8N_EMAIL_MODE=${N8N_EMAIL_MODE:-}
+      - N8N_SMTP_HOST=${N8N_SMTP_HOST:-}
+      - N8N_SMTP_PORT=${N8N_SMTP_PORT:-587}
+      - N8N_SMTP_USER=${N8N_SMTP_USER:-}
+      - N8N_SMTP_PASS=${N8N_SMTP_PASS:-}
+      - N8N_SMTP_SENDER=${N8N_SMTP_SENDER:-}
+      - N8N_SMTP_SSL=${N8N_SMTP_SSL:-true}
+
+    volumes:
+      - ${N8N_DATA_DIR:-/opt/n8n/data}:/home/node/.n8n
+
+    healthcheck:
+      test: ["CMD", "wget", "--spider", "-q", "http://localhost:5678/healthz"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
+
+    # Resource limits (optional, uncomment to enable)
+    # deploy:
+    #   resources:
+    #     limits:
+    #       cpus: '1.0'
+    #       memory: 1G
+    #     reservations:
+    #       cpus: '0.25'
+    #       memory: 256M
+
+  wa-router:
+    build: ./services/wa-router
+    container_name: wa-router
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    environment:
+      - N8N_WEBHOOK_URL=http://n8n:5678
+      - N8N_WEBHOOK_PATH=/webhook/b10c0895-c7e3-4341-b40f-ba2e4756f6bb
+      - META_ACCESS_TOKEN=${META_ACCESS_TOKEN}
+      - META_PHONE_NUMBER_ID=${META_PHONE_NUMBER_ID}
+      - META_VERIFY_TOKEN=${META_VERIFY_TOKEN:-n8n_orchestrator_webhook}
+      - SUPABASE_URL=${SUPABASE_URL}
+      - SUPABASE_KEY=${SUPABASE_KEY}
+      - SALESIQ_SCREEN_NAME=${SALESIQ_SCREEN_NAME:-iahub}
+      - SALESIQ_APP_ID=${SALESIQ_APP_ID:-1068208000000002238}
+      - SALESIQ_DEPT_ID=${SALESIQ_DEPT_ID:-1068208000000002022}
+      - SALESIQ_ACCESS_TOKEN=${SALESIQ_ACCESS_TOKEN}
+      - SALESIQ_REFRESH_TOKEN=${SALESIQ_REFRESH_TOKEN}
+      - SALESIQ_CLIENT_ID=${SALESIQ_CLIENT_ID}
+      - SALESIQ_CLIENT_SECRET=${SALESIQ_CLIENT_SECRET}
+      - SALESIQ_ACCOUNTS_URL=${SALESIQ_ACCOUNTS_URL:-https://accounts.zoho.com}
+      - SALESIQ_BASE_URL=${SALESIQ_BASE_URL:-https://salesiq.zoho.com}
+      - AGENT_TIMEOUT_MINUTES=${AGENT_TIMEOUT_MINUTES:-30}
+      - PORT=3000
+    depends_on:
+      n8n:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "--spider", "-q", "http://localhost:3000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
+
+networks:
+  default:
+    name: n8n-network

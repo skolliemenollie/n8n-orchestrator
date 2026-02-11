@@ -1,0 +1,42 @@
+{
+  "name": "karri_payment_card_issues_v1",
+  "language": "en",
+  "category": "MARKETING",
+  "components": [
+    {
+      "type": "HEADER",
+      "format": "IMAGE",
+      "example": {
+        "header_handle": [
+          "https://scontent.whatsapp.net/v/t61.29466-34/594013784_1464362275265298_1091960933432904974_n.png?ccb=1-7&_nc_sid=8b1bef&_nc_ohc=KQ1FoY9rzqgQ7kNvwHLaG63&_nc_oc=Adm78dkJlBlztxlDkqkbv1mjhr_VJUCdMOl4s87c3knxUE8EGUzHHnzsiFKzkMHRDaM&_nc_zt=3&_nc_ht=scontent.whatsapp.net&edm=AH51TzQEAAAA&_nc_gid=6Cc9tgG6dpgApEcQnh72wQ&_nc_tpa=Q5bMBQH7P8dB1WppSAZyOwoSQcDVfYx9e8AqQFm6zyjaNmwxwVQPfjClqlAeditcFU3a7Yi3S9AHHQc3hA&oh=01_Q5Aa3wEfDxO3Ixr7-U2zTaXF8X6v4wVPvmBWWA5csg4vIUP3oA&oe=69AE75A2"
+        ]
+      }
+    },
+    {
+      "type": "BODY",
+      "text": "Greetings from the Karri team. We noticed that your monthly subscription payment for the Karri Card was unsuccessful due to *{{1}}*.\n\n{{2}}\n{{3}}\n\n_If you have already fixed this, please select 'All Good'._",
+      "example": {
+        "body_text": [
+          [
+            "recharge payment error",
+            "You can easily update your payment method for your Karri Card subscription directly in your Karri app:",
+            "go to your app and update payment details"
+          ]
+        ]
+      }
+    },
+    {
+      "type": "BUTTONS",
+      "buttons": [
+        {
+          "type": "QUICK_REPLY",
+          "text": "All Good"
+        },
+        {
+          "type": "QUICK_REPLY",
+          "text": "Please Assist"
+        }
+      ]
+    }
+  ]
+}

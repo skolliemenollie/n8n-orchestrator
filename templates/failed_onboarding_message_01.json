@@ -1,0 +1,40 @@
+{
+  "name": "failed_onboarding_message_01",
+  "language": "en",
+  "category": "UTILITY",
+  "components": [
+    {
+      "type": "HEADER",
+      "format": "IMAGE",
+      "example": {
+        "header_handle": [
+          "https://scontent.whatsapp.net/v/t61.29466-34/614347463_1549009496400608_2112197035422808261_n.jpg?ccb=1-7&_nc_sid=8b1bef&_nc_ohc=DEl3rJ9t8xcQ7kNvwGyqft7&_nc_oc=AdkyTQD6tqwKSB8vNm9OBmwIYclz5ojvNO7No2v3xDuHhK6-UTb-uRiGkDrRNd3Aoow&_nc_zt=3&_nc_ht=scontent.whatsapp.net&edm=AH51TzQEAAAA&_nc_gid=YXfP8MGPttPWR12ekKwdeg&_nc_tpa=Q5bMBQHxeI9gmKcF6T6dhvTXPnJApi6yGQTNGC-vxGsbD3TrisE_F_Y0VVw59JZlROmZzCUP2lukzL2fEA&oh=01_Q5Aa3wEkkOV16vxGGiIIKGSs5sBvoCMQ9qVNIje_RZ7bATgPQA&oe=69AE6A96"
+        ]
+      }
+    },
+    {
+      "type": "BODY",
+      "text": "Thank you for being a valued Karri customer. Unfortunately, we weren't able to complete your onboarding for the Karri Card.\n{{1}}\n\nThank you for your assistance in resolving this matter.",
+      "example": {
+        "body_text": [
+          [
+            "all we need is a picture of your South African ID document to finalise your profile verification."
+          ]
+        ]
+      }
+    },
+    {
+      "type": "BUTTONS",
+      "buttons": [
+        {
+          "type": "QUICK_REPLY",
+          "text": "Fix this later"
+        },
+        {
+          "type": "QUICK_REPLY",
+          "text": "Fix this Now"
+        }
+      ]
+    }
+  ]
+}

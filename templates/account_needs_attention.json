@@ -1,0 +1,11 @@
+{
+  "name": "account_needs_attention",
+  "language": "en",
+  "category": "UTILITY",
+  "components": [
+    {
+      "type": "BODY",
+      "text": "Thanks for confirming opt-in! You’ll now receive notifications via WhatsApp."
+    }
+  ]
+}

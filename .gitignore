@@ -1,0 +1,37 @@
+# Secrets and local config
+config/secrets.conf
+config/orchestrator.conf
+
+# Logs
+logs/
+*.log
+
+# Backups
+backups/
+
+# Workflow exports (may contain sensitive data)
+workflows/*.json
+
+# Node modules
+node_modules/
+
+# Environment files
+.env
+services/wa-router/.env
+
+# Claude Code
+.claude/
+
+# Local temp/test files
+local/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Editor files
+*.swp
+*.swo
+*~
+.vscode/
+.idea/
